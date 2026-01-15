@@ -64,7 +64,7 @@ export default function CreateTransactionPage() {
       }
 
       reset();
-      router.push("/transactions");
+      router.push("/");
     } catch {
       setSubmitError(
         "Falha ao se conectar à API. Verifique se ela está em execução."
