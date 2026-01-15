@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Finance Transaction Web
 
-## Getting Started
+Aplicação web em Next.js para visualização e criação de transações financeiras, consumindo a Finance Transaction API disponível no repositório `https://github.com/thiagoaramizo/finance-transaction`.
 
-First, run the development server:
+### Tecnologias
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- React Hook Form + Zod (formulário de criação)
+
+### Funcionalidades
+
+- **Lista de transações (`/`)**
+  - Busca as transações na API (`GET /transactions`).
+  - Suporta:
+    - Paginação via parâmetros `page` e `take`.
+    - Ordenação via `orderBy` (`id`, `amount`, `accountId`, `createdAt`) e `order` (`asc`, `desc`).
+  - Exibe:
+    - ID da transação
+    - Conta (`accountId`)
+    - Valor (formatado em BRL a partir de `amount` em centavos)
+    - Data de criação (`createdAt`)
+  - Controle de:
+    - Ordenação (chips de “Data”, “Valor”, “Conta”, “ID” e “Asc/Desc”)
+    - Navegação de página (“Anterior” / “Próxima”)
+
+- **Criação de transação (`/create`)**
+  - Formulário client-side com React Hook Form + Zod.
+  - Campos:
+    - `accountId` (texto)
+    - `amount` (número em reais, convertido para centavos antes de enviar)
+  - Integração com API:
+    - `POST /transactions` com payload compatível com `CreateTransactionDto`:
+      - `accountId: string`
+      - `amount: number` (centavos)
+  - Validação:
+    - `accountId` obrigatório
+    - `amount` > 0 e com limite máximo de segurança
+  - Tratamento de erro:
+    - Exibição de mensagens de erro por campo
+    - Mensagem geral quando a API retorna erro ou está inacessível
+
+### Pré-requisitos
+
+- Node.js 20+ (recomendado)
+- npm (ou outro gerenciador compatível)
+- Finance Transaction API (`https://github.com/thiagoaramizo/finance-transaction`) em execução e acessível em alguma URL (por padrão `http://localhost:3000`), com os endpoints:
+  - `GET /transactions`
+  - `POST /transactions`
+
+### Variáveis de ambiente
+
+A URL base da API é configurada via variável de ambiente pública do Next:
+
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:3000
+```
+
+### Instalação
+
+Na raiz do projeto:
+
+```bash
+npm install
+```
+
+Isso irá instalar:
+
+- Dependências de runtime (Next, React, etc.)
+- Dependências de desenvolvimento (TypeScript, ESLint, Tailwind, etc.)
+
+### Execução em desenvolvimento
+
+Com as dependências instaladas e a variável `NEXT_PUBLIC_API_URL` configurada:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Por padrão, o Next sobe em `http://localhost:3000`. Caso sua API também esteja em `3000`, recomendamos:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run dev -- -p 3001
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Assim:
 
-## Learn More
+- Frontend: `http://localhost:3001`
+- API: `http://localhost:3000`
 
-To learn more about Next.js, take a look at the following resources:
+### Build para produção
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Para gerar o build de produção:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+```
 
-## Deploy on Vercel
+Para rodar o servidor de produção:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
